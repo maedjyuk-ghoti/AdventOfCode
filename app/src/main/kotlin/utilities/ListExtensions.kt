@@ -17,3 +17,10 @@ operator fun List<CharArray>.set(
 ) {
     this[at.y][at.x] = c
 }
+
+fun List<CharArray>.findAll(target: Char): List<Point2D> =
+    flatMapIndexed { y, row ->
+        row.mapIndexed { x, c ->
+            if (c == target) Point2D(x, y) else null
+        }
+    }.filterNotNull()
