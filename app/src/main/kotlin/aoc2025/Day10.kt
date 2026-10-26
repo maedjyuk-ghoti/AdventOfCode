@@ -1,18 +1,10 @@
 package ghoti.maedjyuk.app.aoc2025
 
+import ghoti.maedjyuk.app.utilities.combinations
 import kotlin.math.pow
 import kotlin.text.toInt
 
 private infix fun Int.pow(x: Int): Int = this.toDouble().pow(x.toDouble()).toInt()
-
-fun <T> List<T>.combinations(): List<Set<T>> =
-    if (isEmpty()) {
-        listOf(emptySet())
-    } else {
-        drop(1)
-            .combinations()
-            .let { powerSetRest -> powerSetRest + powerSetRest.map { it + first() } }
-    }
 
 // Check if each item in A is <= the item at the corresponding index in B
 fun leqV(

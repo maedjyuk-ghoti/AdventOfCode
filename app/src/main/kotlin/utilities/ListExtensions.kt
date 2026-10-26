@@ -1,5 +1,7 @@
 package ghoti.maedjyuk.app.utilities
 
+import kotlin.collections.plus
+
 fun <T> List<T>.cartesianProduct(other: List<T>): List<Pair<T, T>> =
     this.flatMap { a ->
         other.map { b ->
@@ -24,3 +26,19 @@ fun List<CharArray>.findAll(target: Char): List<Point2D> =
             if (c == target) Point2D(x, y) else null
         }
     }.filterNotNull()
+
+operator fun <T> List<MutableList<T>>.set(
+    at: Point2D,
+    v: T,
+) {
+    this[at.y][at.x] = v
+}
+
+fun <T> Collection<T>.combinations(): Set<Set<T>> =
+    if (isEmpty()) {
+        setOf(emptySet())
+    } else {
+        drop(1)
+            .combinations()
+            .let { powerSetRest -> powerSetRest + powerSetRest.map { it + first() } }
+    }

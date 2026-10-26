@@ -17,6 +17,18 @@ class Rectangle(
             (y.first + 1) until y.last,
         )
 
+    fun points(): List<Point2D> = x.flatMap { x -> y.map { y -> Point2D(x, y) } }
+
+    fun contains(point: Point2D): Boolean = point.x in x && point.y in y
+
+    fun corners(): List<Point2D> =
+        listOf(
+            Point2D(x.first, y.first),
+            Point2D(x.last - 1, y.first),
+            Point2D(x.first, y.last - 1),
+            Point2D(x.last - 1, y.last - 1),
+        )
+
     companion object {
         fun of(
             a: Point2D,

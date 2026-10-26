@@ -23,10 +23,16 @@ data class Point2D(
         val DOWN = Point2D(0, 1)
 
         val CARDINAL_DIRECTIONS = setOf(LEFT, UP, RIGHT, DOWN)
+        val ALL_DIRECTIONS = setOf(LEFT, LEFT + UP, UP, RIGHT + UP, RIGHT, RIGHT + DOWN, DOWN, LEFT + DOWN)
     }
 
     fun cardinalNeighbors(): Set<Point2D> =
         CARDINAL_DIRECTIONS
+            .map { direction -> this + direction }
+            .toSet()
+
+    fun allNeighbors(): Set<Point2D> =
+        ALL_DIRECTIONS
             .map { direction -> this + direction }
             .toSet()
 }
