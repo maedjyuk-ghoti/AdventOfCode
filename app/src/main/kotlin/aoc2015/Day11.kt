@@ -1,7 +1,5 @@
 package ghoti.maedjyuk.app.aoc2015
 
-import ghoti.maedjyuk.app.utilities.takeWhileInclusive
-
 class Day11(
     input: String,
 ) {
@@ -36,12 +34,10 @@ class Day11(
 
     private fun String.isValid(): Boolean = containsAStraight() && containsOnlyValidLetters() && containsTwoPairs()
 
-    fun solvePart1(): String =
-        generateSequence(data) { password -> password.increment() }.takeWhileInclusive { password -> !password.isValid() }.last()
+    fun solvePart1(): String = generateSequence(data) { password -> password.increment() }.first { password -> password.isValid() }
 
     fun solvePart2(): String =
         generateSequence("hepxxyzz") { password -> password.increment() }
             .drop(1)
-            .takeWhileInclusive { password -> !password.isValid() }
-            .last()
+            .first { password -> password.isValid() }
 }

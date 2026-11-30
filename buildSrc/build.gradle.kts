@@ -2,7 +2,7 @@ plugins {
     // The Kotlin DSL plugin provides a convenient way to develop convention plugins.
     // Convention plugins are located in `src/main/kotlin`, with the file extension `.gradle.kts`,
     // and are applied in the project's `build.gradle.kts` files as required.
-    id("org.gradle.kotlin.kotlin-dsl") version "5.2.0"
+    `kotlin-dsl`
 }
 
 kotlin {
