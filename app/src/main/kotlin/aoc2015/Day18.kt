@@ -10,7 +10,7 @@ class Day18(
     input: String,
 ) {
     private val lightGrid: List<List<Char>> = input.lines().map { line -> line.toList() }
-    private val grid: Rectangle = Rectangle.of(Point2D(0, 0), Point2D(100, 100))
+    private val grid: Rectangle = Rectangle.of(Point2D(0, 0), Point2D(99, 99))
 
     private fun List<List<Char>>.getNeighborOnCount(point: Point2D): Int =
         point
