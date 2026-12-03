@@ -8,6 +8,10 @@ class Rectangle(
     val y: IntRange,
 ) {
     val area = x.size().toLong() * y.size()
+    val topLeft: Point2D = Point2D(x.first, y.first)
+    val topRight: Point2D = Point2D(x.last, y.first)
+    val bottomRight: Point2D = Point2D(x.last, y.last)
+    val bottomLeft: Point2D = Point2D(x.first, y.last)
 
     fun overlaps(other: Rectangle): Boolean = x.overlaps(other.x) && y.overlaps(other.y)
 
@@ -23,10 +27,10 @@ class Rectangle(
 
     fun corners(): List<Point2D> =
         listOf(
-            Point2D(x.first, y.first),
-            Point2D(x.last - 1, y.first),
-            Point2D(x.first, y.last - 1),
-            Point2D(x.last - 1, y.last - 1),
+            topLeft,
+            topRight,
+            bottomRight,
+            bottomLeft,
         )
 
     companion object {
@@ -38,5 +42,7 @@ class Rectangle(
                 min(a.x, b.x)..max(a.x, b.x),
                 min(a.y, b.y)..max(a.y, b.y),
             )
+
+        fun of(dblist: List<List<*>>): Rectangle = Rectangle(dblist.indices, dblist.first().indices)
     }
 }
